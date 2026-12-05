@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Play The Awakening: An Interactive Story | Evans Bonaparte</title>
+<meta name="description" content="Play as Napoleon, woken in the body of Charles VII in 1429. Every choice you make at Chinon shapes the road to Orléans, and to Joan of Arc.">
+<link rel="canonical" href="https://evansbonaparte.com/game/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Play The Awakening: An Interactive Story">
+<meta property="og:description" content="You are Napoleon, woken in 1429 in the body of Charles VII. Choose, and see where the road to Orléans leads.">
+<meta property="og:url" content="https://evansbonaparte.com/game/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebPage", "name": "Play The Awakening: An Interactive Story", "url": "https://evansbonaparte.com/game/", "author": {"@type": "Person", "name": "Evans Bonaparte", "url": "https://evansbonaparte.com/"}}
+</script>
+<style>
+  /* Hallmark · v2.0.0 · built: the project · redesign: polish · 2026-12-03 */
+  :root{--serif:Georgia,'Times New Roman',serif;--serif2:Georgia,serif;--sans:Arial,Helvetica,sans-serif;--ink:#2b2118;--parch:#c2a06b;--glow1:rgba(255,240,190,.5);--glow2:rgba(90,55,15,.45);--topbar-ink:#3a2c12;--rule:#8a6d1f;--burnt1:#3a2410;--burnt2:#1c0f05;--burnt-shadow:rgba(40,22,5,.5);--page:#ecdcb0;--page-shade:rgba(90,58,18,.28);--fox1:rgba(146,96,32,.22);--fox2:rgba(146,96,32,.2);--fox3:rgba(120,80,25,.22);--sub:#6b5a3e;--dot-ring:#fff8e0;--active-dot:#b91f1f;--maptitle:#6b5320;--gold:#c9a227;--aside-bg:rgba(201,162,39,.12);--aside-ink:#5a4a28;--cream-btn:#fbf3d9;--gold2:#e3c25a;--buy-rule:#b99b58;--details-rule:#c9b183;--details-bg:rgba(251,243,217,.7);--foot-ink:#5a3a12}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{overflow-x:clip}
+  body{font-family:var(--serif);color:var(--ink);background:var(--parch);background-image:radial-gradient(ellipse at 25% 15%,var(--glow1),transparent 55%),radial-gradient(ellipse at 80% 90%,var(--glow2),transparent 55%);line-height:1.7;min-height:100vh;padding:22px 14px}
+  .topbar{max-width:680px;margin:0 auto 14px;text-align:center;font-family:var(--sans);font-size:13px}
+  .topbar a{color:var(--topbar-ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  .burnt{max-width:680px;margin:0 auto;padding:13px;background:radial-gradient(ellipse at 50% 40%,var(--burnt1),var(--burnt2) 70%);clip-path:polygon(1.5% 1%,7% 0%,15% 1.5%,26% 0%,36% 1%,48% 0%,60% 1.5%,72% 0%,84% 1%,95% 0%,99.5% 4%,98.5% 14%,100% 27%,98.5% 42%,100% 56%,98.5% 71%,100% 86%,98% 97%,91% 99.5%,79% 98%,64% 100%,49% 98.5%,34% 100%,19% 98.5%,7% 100%,0.5% 96%,0% 84%,1.5% 69%,0% 54%,1.5% 38%,0% 24%,1% 9%);filter:drop-shadow(0 12px 26px var(--burnt-shadow))}
+  .page{position:relative;background:var(--page);background-image:radial-gradient(ellipse at center,transparent 55%,var(--page-shade) 100%);padding:30px 30px 28px;overflow:hidden;clip-path:polygon(1% 0%,8% 1.5%,16% 0%,27% 2%,38% 0%,50% 1.5%,62% 0%,74% 2%,86% 0%,96% 1%,99% 5%,98% 15%,100% 28%,98% 43%,100% 58%,98.5% 72%,100% 87%,97% 97%,90% 99%,78% 98%,63% 100%,48% 98.5%,33% 100%,18% 98.5%,6% 100%,1% 96%,0% 84%,2% 68%,0% 53%,2% 37%,0% 22%,1% 8%)}
+  .page::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;background:radial-gradient(circle 90px at 20% 70%,var(--fox1),transparent 70%),radial-gradient(circle 50px at 82% 28%,var(--fox2),transparent 70%),radial-gradient(circle 40px at 60% 80%,var(--fox3),transparent 70%)}
+  h1{text-align:center;font-size:30px;line-height:1.2;margin-bottom:4px}
+  h1,h2{text-wrap:balance}
+  .subtitle{text-align:center;font-style:italic;color:var(--sub);margin-bottom:4px}
+  .progress{text-align:center;font-family:var(--sans);font-size:12px;color:var(--rule);margin-bottom:16px}
+  .minimap{margin:0 auto 18px;max-width:520px}
+  .minimap svg{display:block;width:100%;height:auto}
+  .minimap .dot{fill:var(--rule);stroke:var(--dot-ring);stroke-width:1.2}
+  .minimap .dot.active{fill:var(--active-dot)}
+  .minimap text{font-family:var(--sans);font-size:13px;font-weight:700;fill:var(--ink)}
+  .minimap .maptitle{font-family:var(--serif2);font-size:13px;fill:var(--maptitle)}
+  .scene{font-size:17px}
+  .scene p{margin-bottom:13px}
+  .aside{border:1px solid var(--gold);background:var(--aside-bg);padding:10px 14px;margin:16px 0;font-size:15px;color:var(--aside-ink)}
+  .choices{margin-top:20px;display:flex;flex-direction:column;gap:10px}
+  .choices button,.btn{display:block;width:100%;text-align:left;padding:14px 18px;border:1px solid var(--rule);border-radius:4px;background:var(--cream-btn);color:var(--ink);font-family:var(--serif2);font-size:16px;line-height:1.5;cursor:pointer}
+  .choices button:hover,.btn:hover{background:var(--rule);color:var(--dot-ring)}
+  .choices button b{color:var(--rule)}
+  .choices button:hover b{color:var(--gold2)}
+  .btn{text-align:center;text-decoration:none;font-weight:700}
+  .btn-gold{background:var(--rule);color:var(--dot-ring);text-align:center}
+  .btn-gold:hover{background:var(--maptitle);color:var(--dot-ring)}
+  :focus-visible{outline:2px solid var(--maptitle);outline-offset:2px;box-shadow:0 0 0 4px var(--gold2)}
+  .choices button:active,.btn:active{transform:translateY(1px)}
+  button:disabled{opacity:.55;cursor:not-allowed}
+  .buy{margin-top:22px;border-top:1px solid var(--buy-rule);padding-top:20px;text-align:center}
+  .buy p{font-size:16px;margin-bottom:14px}
+  .buy .btn{margin-bottom:10px}
+  details{margin-top:20px;border:1px solid var(--details-rule);border-radius:4px;background:var(--details-bg);padding:12px 16px;font-size:14px;color:var(--aside-ink)}
+  details summary{cursor:pointer;font-weight:700;color:var(--maptitle)}
+  details p{margin-top:8px}
+  details a{color:var(--rule)}
+  .fade{animation:fade .45s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){.fade{animation:none}}
+  .foot{text-align:center;font-family:var(--sans);font-size:12px;color:var(--foot-ink);margin-top:16px}
+  .foot a{color:var(--topbar-ink)}
+  @media(max-width:640px){h1{font-size:26px}.page{padding:24px 20px}}
+</style>
+<!-- Google tag (gtag.js): GA4, free standard property -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8J5KJL09FB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-8J5KJL09FB');
+</script>
+</head>
+<body>
+<p class="topbar"><a href="/">← EvansBonaparte.com</a> &nbsp;·&nbsp; An interactive story from <a href="/books/book-1">The Awakening, Vol. 1</a></p>
+<div class="burnt"><div class="page">
+  <h1 id="title">Who Holds the Seal?</h1>
+  <p class="subtitle" id="subtitle">You play Napoleon · Chinon, February 1429</p>
+  <div class="progress" id="progress">Scene One · The Opening</div>
+  <div class="minimap" aria-hidden="true">
+    <svg viewBox="0 0 1000 420">
+      <path d="M120,180 L150,110 L260,60 L380,35 L520,40 L650,70 L780,140 L830,240 L800,330 L730,390 L590,410 L420,405 L260,370 L150,300 L95,220 Z" fill="#dcc184" stroke="#6b5320" stroke-width="3" stroke-linejoin="round" transform="translate(0,-10) scale(1,0.92)"/>
+      <path d="M700,210 C620,190 540,185 470,190 C400,195 340,205 280,220 C220,232 170,228 130,224" fill="none" stroke="#7a9bb5" stroke-width="4" stroke-linecap="round" opacity="0.8" transform="translate(0,-10) scale(1,0.92)"/>
+      <text class="maptitle" x="690" y="60">France · 1429</text>
+      <g id="map-Rouen"><circle class="dot" cx="390" cy="128" r="7"/><text x="402" y="124">Rouen</text></g>
+      <g id="map-Reims"><circle class="dot" cx="600" cy="118" r="7"/><text x="612" y="114">Reims</text></g>
+      <g id="map-Paris"><circle class="dot" cx="490" cy="172" r="7"/><text x="502" y="168">Paris</text></g>
+      <g id="map-Orleans"><circle class="dot" cx="470" cy="248" r="8"/><text x="482" y="244">Orléans</text></g>
+      <g id="map-Chinon"><circle class="dot" cx="300" cy="308" r="8"/><text x="312" y="304">Chinon</text></g>
+      <g id="map-Poitiers"><circle class="dot" cx="290" cy="372" r="7"/><text x="302" y="368">Poitiers</text></g>
+      <g id="map-Tours"><circle class="dot" cx="360" cy="266" r="6"/><text x="330" y="290">Tours</text></g>
+    </svg>
+  </div>
+  <div class="scene fade" id="scene"></div>
+</div></div>
+<p class="foot">From the novel <a href="/books/book-1">Tyrant of Steel: Napoleon Reborn as the Weakest King, Vol. 1: The Awakening</a><br>Play time about 5 minutes. Your choices stay on your device.</p>
+<script>
+var BUY = "https://www.amazon.com/dp/B0GG5XYJ8V?th=1&linkCode=ll2&tag=evansbonapart-20&linkId=542b5722729d132391be2c3fd30d17ce&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl";
+function track(name, params){ if(typeof gtag === 'function'){ try{ gtag('event', name, params || {}); }catch(e){} } }
+var HISTORY_CARD = '<details><summary>History card · What really happened</summary>'
+  + '<p>In 1429, Charles had already been proclaimed king by his own side; the coronation at Reims came later. La Trémoille was still a powerful minister in 1429 and did not fall from favour until 1433. The historical route keeps those dates; the player\u2019s influence lies in the council\u2019s resistance, the characters\u2019 reactions, and the preparations for the relief. (<a href="https://www.larousse.fr/encyclopedie/personnage/Charles%20VII/112825" target="_blank" rel="noopener">Larousse, Charles VII</a>)</p>'
+  + '<p>Records from the Royal Fortress of Chinon distinguish the small private audience before the examination from the formal presentation after Poitiers. The famous public \u201Crecognition\u201D has elements of legend. The novel route stages the rehearsal from the manuscript, with Clermont on the throne; the historical route places the public recognition at the second presentation. (<a href="https://forteressechinon.fr/decouvrir-la-forteresse/ses-grands-personnages/jeanne-darc" target="_blank" rel="noopener">Royal Fortress of Chinon</a>)</p></details>';
+
+var NODES = {
+start: {title:"Who Holds the Seal?", sub:"You play Napoleon · Chinon, February 1429", prog:"Scene One · The Opening", city:"Chinon",
+  html:"<p>You are Napoleon Bonaparte. A moment ago, rain was beating on the windows of the Longwood House on St Helena. You remember the deathbed. You remember being unable to lift your hand. Now you sit up, holding the bedstead. The burning in your stomach is gone — but the face in the silver basin is not yours.</p><p>The attendant kneels on the floor. You ask him what year it is. \u201C1429, Your Majesty.\u201D</p><p>The gold fleur-de-lis hangs above the bed. Charles VII. You look down at these unfamiliar hands. You once crowned yourself emperor, then married a Habsburg princess, all so that Europe\u2019s old dynasties would accept Bonaparte as one of their own. Now you can reach out and touch the thing they valued most: a royal bloodline you inherited without shedding a single drop of blood for it.</p><p>Then you ask about France. The English have surrounded Orléans. The treasury cannot pay the army, and you do not even know who in this castle will obey you.</p><p>The door opens. La Trémoille slaps a sheet of parchment on the table and tells you to sign. Under his plan, the court will withdraw south, and Orléans will have to hold out alone. As he speaks, his eyes never leave the royal seal on the table. Outside the door stands Ogilvy, captain of the guard. His men have not been paid in a long time either.</p><p>You remember what it felt like when people waited for your orders. Now the people in this room are waiting for you to sign as they wish.</p>",
+  choices:[{t:"<b>A ·</b> Drive him out. Burn this letter of surrender and take back the seal.", go:"s1a"},
+           {t:"<b>B ·</b> Keep him. Bury the withdrawal order and hold the council together — for now.", go:"s1b"}]},
+s1a: {title:"The King Gives the Order Himself", sub:"The novel route · Chinon", prog:"Scene One · Your Decision", city:"Chinon",
+  html:"<p>You feed the parchment to the lamp flame. Fire curls up along the edge crowded with names. La Trémoille spins around and orders Ogilvy to seize you.</p><p>\u201CI pay your wages!\u201D</p><p>Ogilvy looks at him, then at you. You open your empty hands.</p><p>\u201CI cannot pay you today. But I mean to save Orléans. Choose for yourself, Captain.\u201D</p><p>Ogilvy steps across the threshold and plants the butt of his axe at your feet. \u201CYour Majesty. Give the order.\u201D</p><p>\u201CYou are dismissed, Georges.\u201D</p><p>La Trémoille storms out. You tell the clerk to summon Yolande under the royal seal. The first order goes out smoothly — but payday is still ahead. In the corridor, someone is already hurrying to tell those who used to take their orders only from Georges.</p><div class='aside'>Yolande lays her necklace on the account book. Ogilvy stands openly on your side in the courtyard. Now there is someone willing to pay, and someone willing to obey. As for the girl who claims heaven sent her — you decide to see her for yourself.</div>",
+  choices:[{t:"Go to the great hall to meet Joan →", go:"s2a"}]},
+s1b: {title:"The King Yields — For Now", sub:"The historical route · Chinon", prog:"Scene One · Your Decision", city:"Chinon",
+  html:"<p>You set down the pen and press the parchment beneath the other papers.</p><p>\u201CI will not sign. Stay — and call the council.\u201D</p><p>La Trémoille finally bows. He is satisfied. You know very well which half of that sentence he heard.</p><p>After he leaves, you order the clerk to draft another order: gather a first shipment of grain for Orléans. The clerk\u2019s pen stops at the sum. The council you have just preserved has not yet agreed to spend that money.</p><p>You press the seal onto the parchment to test it. The impression is deep. The paper stays on the table.</p><div class='aside'>You first received Joan in a small audience, and heard her speak of Orléans and Reims. The clerics then examined her at Poitiers. When she returns to Chinon, the court will arrange a formal presentation. At last you can let everyone hear her request — with La Trémoille in the room.</div>",
+  choices:[{t:"Go to the formal presentation →", go:"s2b"}]},
+s2a: {title:"Will She Recognise You?", sub:"The novel route · The great hall at Chinon, February 1429", prog:"Scene Two · The Recognition", city:"Chinon",
+  html:"<p>Count Clermont sits on the throne. The royal robe fits him better than you imagined. But his hand keeps pressing on his knee, as if afraid others will notice it trembling. You stand by the fireplace in grey, a wine cup in your hand. Your people know the test, and know whose lead to follow before anyone speaks. That habit is now your problem.</p><p>Joan enters. She walks toward the throne — then stops a few steps from the Count.</p><p>You want to know whether she can recognise Charles. More troubling: on your deathbed, you once heard a girl\u2019s voice. You have not heard her speak yet.</p>",
+  choices:[{t:"<b>A1 ·</b> Avoid her gaze. Look down at the rim of your cup.", go:"s2a1"},
+           {t:"<b>A2 ·</b> Dim your presence. Step aside half a pace, like a servant waiting to be ordered.", go:"s2a2"}]},
+s2a1: {title:"Will She Recognise You?", sub:"The novel route · The great hall at Chinon", prog:"Scene Two · The Recognition", city:"Chinon",
+  html:"<p>She passes in front of you, then takes two more steps. You think she will go on. The footsteps stop — then come back. \u201CGentle Dauphin.\u201D You look up. She is already standing before you. You commit the address to memory. She took longer than you expected, and never once went back to bow before the throne.</p><p>She kneels on one knee and says heaven has sent her to help you win this war. You bend down and whisper to her: \u201CRise, General.\u201D Then you raise her hand so the whole hall can hear you say: \u201CWe go to Orléans.\u201D</p><p>As the cheers rise, she is still watching you. You hand your cup to an attendant and tell him to prepare a room for the two of you alone. Now you must find out who she will let decide how this war is fought.</p>",
+  choices:[{t:"Continue →", go:"endA"}]},
+s2a2: {title:"Will She Recognise You?", sub:"The novel route · The great hall at Chinon", prog:"Scene Two · The Recognition", city:"Chinon",
+  html:"<p>You step lightly aside. A courtier steps aside too — faster than you. Joan looks at him, then at you, and walks straight to the fireplace. \u201CGentle Dauphin.\u201D You made way — but you could not make the whole court forget whom to make way for.</p><p>She kneels on one knee and says heaven has sent her to help you win this war. You bend down and whisper to her: \u201CRise, General.\u201D Then you raise her hand so the whole hall can hear you say: \u201CWe go to Orléans.\u201D</p><p>As the cheers rise, she is still watching you. You hand your cup to an attendant and tell him to prepare a room for the two of you alone. Now you must find out who she will let decide how this war is fought.</p>",
+  choices:[{t:"Continue →", go:"endA"}]},
+s2b: {title:"The Formal Presentation", sub:"The historical route · After the examination at Poitiers", prog:"Scene Two · The Presentation", city:"Chinon",
+  html:"<p>You let the master of ceremonies present Joan as usual, and take your place among the courtiers. She has already seen your face in private. Today you want to see who she speaks to first, while everyone waits to decide for her how she should begin.</p><p>La Trémoille sits within reach of the agenda. You mean to discuss reinforcements the moment she finishes — but he has slipped a sheet of paper into your order of business. After the clerics read out the findings of the examination, the council must first hear where the grain and pay will come from. On that thin sheet you can see the price of keeping him.</p>",
+  choices:[{t:"<b>B1 ·</b> Lower your eyes to your papers and let her find you in the crowd herself.", go:"s2b1"},
+           {t:"<b>B2 ·</b> Stand behind an older courtier and hold back the urge to speak first.", go:"s2b2"}]},
+s2b1: {title:"The Formal Presentation", sub:"The historical route · Chinon", prog:"Scene Two · The Presentation", city:"Chinon",
+  html:"<p>She looks along the row of courtiers. The master of ceremonies thinks she is waiting to be guided and is about to speak — but she has already called out, \u201CDauphin.\u201D You look up. She waits until she has your gaze before she raises Orléans before the whole hall.</p><p>She restates her mission. Before the court, you allow her to go on taking part in the preparations to relieve Orléans. Georges at once asks where the grain will come from. You order him to produce the list before the meeting ends, and have the clerk record the deadline in front of everyone. He accepts the order. You still need him — and he has heard the deadline you gave him.</p>",
+  choices:[{t:"Continue →", go:"endB"}]},
+s2b2: {title:"The Formal Presentation", sub:"The historical route · Chinon", prog:"Scene Two · The Presentation", city:"Chinon",
+  html:"<p>Joan asks the courtier before her to step aside. The man turns to ask your meaning; you only nod slightly. Only then does everyone see whom she is looking for. She waits for the man to step away, then passes him and bows to you.</p><p>She restates her mission. Before the court, you allow her to go on taking part in the preparations to relieve Orléans. Georges at once asks where the grain will come from. You order him to produce the list before the meeting ends, and have the clerk record the deadline in front of everyone. He accepts the order. You still need him — and he has heard the deadline you gave him.</p>",
+  choices:[{t:"Continue →", go:"endB"}]},
+endA: {title:"The Trial Ends · The Novel Route", sub:"The same words — \u201CWe go to Orléans\u201D", prog:"Ending", city:"Orleans",
+  html:"<p>Napoleon and Joan each understand them differently. Open <i>The Awakening</i> and read the bargain they struck behind closed doors — continuing into Chapter 6 of the manuscript.</p>",
+  buy:true, route:"novel", buyText:"The same words — \u201CWe go to Orléans\u201D — and Napoleon and Joan each understand them differently."},
+endB: {title:"The Trial Ends · The Historical Route", sub:"Preparations for the relief go on", prog:"Ending", city:"Orleans",
+  html:"<p>29 April: Joan enters Orléans. 8 May: the siege is lifted. Then 18 June, Patay — and 17 July, the coronation at Reims.</p><p>On this road, La Trémoille keeps his place. Want to read what happens when the same king burns the paper in front of everyone? Start with Volume 1 of <i>The Awakening</i>.</p>",
+  buy:true, route:"history"}
+};
+
+function show(id){
+  var n = NODES[id];
+  document.getElementById('title').textContent = n.title;
+  document.getElementById('subtitle').textContent = n.sub;
+  document.getElementById('progress').textContent = n.prog;
+  document.querySelectorAll('.minimap .dot').forEach(function(d){ d.classList.remove('active'); });
+  var active = document.querySelector('#map-' + n.city + ' .dot');
+  if(active){ active.classList.add('active'); }
+  var html = n.html;
+  if(n.choices){
+    html += '<div class="choices">' + n.choices.map(function(c){
+      return '<button data-go="'+c.go+'">'+c.t+'</button>';
+    }).join('') + '</div>';
+  }
+  if(n.buy){
+    html += '<div class="buy">' + (n.buyText ? '<p>'+n.buyText+'</p>' : '')
+      + '<a class="btn btn-gold" href="'+BUY+'" target="_blank" rel="noopener sponsored nofollow" data-buy="1">Read The Awakening on Amazon →</a>'
+      + '<button class="btn" data-go="start">↺ Back to Chinon — choose again</button></div>';
+    track('game_complete', {route: n.route});
+  }
+  html += HISTORY_CARD;
+  var scene = document.getElementById('scene');
+  scene.innerHTML = html;
+  scene.classList.remove('fade'); void scene.offsetWidth; scene.classList.add('fade');
+  scene.querySelectorAll('[data-go]').forEach(function(b){
+    b.addEventListener('click', function(){ track('game_choice', {to: b.dataset.go}); show(b.dataset.go); window.scrollTo({top:0, behavior:'smooth'}); });
+  });
+  scene.querySelectorAll('[data-buy]').forEach(function(a){
+    a.addEventListener('click', function(){ track('game_buy_click', {route: n.route || ''}); });
+  });
+}
+track('game_start', {});
+show('start');
+</script>
+</body>
+</html>
